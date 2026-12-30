@@ -52,7 +52,7 @@ def getRandomImage(pathPrefix : str = "") -> tuple[str]:
 
     base_dir = Path(pathPrefix) if pathPrefix else Path(__file__).resolve().parent
     dossier = base_dir / PATH_TO_TEST / object
-    return (object,random.choice([f.name for f in dossier.iterdir() if f.is_file()]))
+    return (object,random.choice([f.name for f in dossier.iterdir() if f.is_file() and not f.name.startswith(".")]))
 
 def getNetWorkAnswer(path : str)->np.ndarray:
     return getTrainedNetwork().forward(np.array([imageToMatrix(path)]))[0]
@@ -87,11 +87,11 @@ if(__name__ == "__main__"):#If the script is executed directly
             elif(i == 1):currentObject = "ship"
             else:currentObject = "cars"
 
-            dossier = Path(PATH_TO_TRAINING+currentObject)
-            fichiers = [f.name for f in dossier.iterdir() if f.is_file()]
+            dossier = Path(__file__).resolve().parent / PATH_TO_TRAINING / currentObject
+            fichiers = [f.name for f in dossier.iterdir() if f.is_file() and not f.name.startswith(".")]
 
             for j in range(0,TRAINING_SIZE):
-                trainingDataSet[i].append(imageToMatrix(PATH_TO_TRAINING+currentObject+'/'+fichiers[j]))
+                trainingDataSet[i].append(imageToMatrix(str(dossier / fichiers[j])))
 
         trainingDataSet = np.array(trainingDataSet)
 
@@ -174,7 +174,7 @@ if(__name__ == "__main__"):#If the script is executed directly
         
         if(args.save):
             print("saving your model")
-            file_name = 'planeShipCarDetection.pkl'
+            file_name = Path(__file__).resolve().parent / 'planeShipCarDetection.pkl'
             with open(file_name, 'wb') as file:
                 pickle.dump(network, file)
 
@@ -187,11 +187,11 @@ if(__name__ == "__main__"):#If the script is executed directly
         elif(i == 1):currentObject = "ships"
         else:currentObject = "cars"
 
-        dossier = Path(PATH_TO_TEST+currentObject)
-        fichiers = [f.name for f in dossier.iterdir() if f.is_file()]
+        dossier = Path(__file__).resolve().parent / PATH_TO_TEST / currentObject
+        fichiers = [f.name for f in dossier.iterdir() if f.is_file() and not f.name.startswith(".")]
 
-        for j in range(0,len(fichiers)-1):
-            testingDataSet[i].append(imageToMatrix(PATH_TO_TEST+currentObject+'/'+fichiers[j]))
+        for j in range(len(fichiers)):
+            testingDataSet[i].append(imageToMatrix(str(dossier / fichiers[j])))
 
     testingDataSet[0] = testingDataSet[0][:min(len(testingDataSet[0]),len(testingDataSet[1]),len(testingDataSet[2]))]
     testingDataSet[1] = testingDataSet[1][:min(len(testingDataSet[0]),len(testingDataSet[1]),len(testingDataSet[2]))]

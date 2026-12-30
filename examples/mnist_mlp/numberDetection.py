@@ -1,4 +1,5 @@
 import argparse
+import copy
 from pathlib import Path
 import random
 import sys
@@ -64,7 +65,7 @@ if(not useTrainedModel or args.save):
                 previousAnswerRatio = max((previousAnswerRatio*previousAnswerCoeff+1)/(previousAnswerCoeff+1),0)
                 previousAnswerCoeff = min(previousAnswerNumber,previousAnswerCoeff+1)
             else:
-                previousAnswerRatio = max((previousAnswerRatio*previousAnswerCoeff-1)/(previousAnswerCoeff+1),0)
+                previousAnswerRatio = (previousAnswerRatio * previousAnswerCoeff) / (previousAnswerCoeff + 1)
                 previousAnswerCoeff = min(previousAnswerNumber,previousAnswerCoeff+1)
             err = []
             for i in range(10):
@@ -78,6 +79,7 @@ if(not useTrainedModel or args.save):
         sys.stdout.flush()
     print("\ntraining over")
     trainingState = False
+    network.turnOffTraining()
 
 
     if(args.save):

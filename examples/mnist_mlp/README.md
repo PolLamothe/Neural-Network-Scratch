@@ -9,6 +9,7 @@ A fully connected neural network (`FNN`) trained from scratch on MNIST handwritt
 * **Network**: `784 -> 100 (Tanh) -> 10 (Sigmoid)`
 * **Hyperparameters**: `learningRate = 0.1`, `batch_size = 16`
 * **Dataset**: First 7,000 samples of the MNIST training split, evaluated on the full 10,000-image test set.
+* **Verified result**: **92%** test accuracy on the 10,000-image MNIST test set (~1 min 10 s training on CPU).
 
 ## Files
 

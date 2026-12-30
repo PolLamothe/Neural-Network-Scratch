@@ -10,7 +10,8 @@ if str(_ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(_ROOT_DIR))
 
 from classe import *
-import os 
+import os
+import numpy as np
 
 #load MNIST from server
 (x_train, y_train), (x_test, y_test) = mnist.load_data()

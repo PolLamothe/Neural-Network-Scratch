@@ -1,7 +1,10 @@
 import argparse
+import copy
 from pathlib import Path
 import random
 import sys
+
+import numpy as np
 
 _ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(_ROOT_DIR) not in sys.path:
@@ -85,6 +88,7 @@ if(not useTrainedModel or args.save):
         sys.stdout.flush()
     print("\ntraining over")
     trainingState = False
+    network.turnOffTraining()
 
 
     if(args.save):

@@ -81,13 +81,13 @@ print(net.forward(X))
 
 ## Projects & Demos
 
-| Project | Architecture / Description | Directory |
-| :--- | :--- | :--- |
-| **MNIST Digit Recognition (MLP)** | `784 -> 100 (Tanh) -> 10 (Sigmoid)` + Tkinter viewer | [`examples/mnist_mlp/`](examples/mnist_mlp/README.md) |
-| **MNIST Digit Recognition (CNN)** | `3 × (Conv -> BatchNorm -> Pool) -> FC -> Dropout -> FC` | [`examples/mnist_cnn/`](examples/mnist_cnn/README.md) |
-| **Vehicle Classification** | 4-block CNN (`64×64` RGB -> airplanes / ships / cars) | [`examples/vehicle_cnn/`](examples/vehicle_cnn/README.md) |
-| **Snake AI (Archived)** | Custom heuristic-supervised MLP with backtracking, 4-way symmetry & zone features | [`examples/snake/`](examples/snake/README.md) |
-| **Web Demo** | Flask server (`python3 web/server.py`, `http://127.0.0.1:5000`) | [`web/`](web/README.md) |
+| Project | Architecture / Description | Result | Directory |
+| :--- | :--- | :--- | :--- |
+| **MNIST Digit Recognition (MLP)** | `784 -> 100 (Tanh) -> 10 (Sigmoid)` + Tkinter viewer | **92%** test (10k) | [`examples/mnist_mlp/`](examples/mnist_mlp/README.md) |
+| **MNIST Digit Recognition (CNN)** | `3 × (Conv -> BatchNorm -> Pool) -> FC -> Dropout -> FC` | **94%** test (10k) | [`examples/mnist_cnn/`](examples/mnist_cnn/README.md) |
+| **Vehicle Classification** | 4-block CNN (`64×64` RGB -> airplanes / ships / cars) | **77%** test (1 epoch) | [`examples/vehicle_cnn/`](examples/vehicle_cnn/README.md) |
+| **Snake AI (Archived)** | Custom heuristic-supervised MLP with backtracking, 4-way symmetry & zone features | **23.33 / 25** (500 games) | [`examples/snake/`](examples/snake/README.md) |
+| **Web Demo** | Flask server (`python3 web/server.py`, `http://127.0.0.1:5000`) | — | [`web/`](web/README.md) |
 
 ---
 
