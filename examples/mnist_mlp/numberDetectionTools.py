@@ -1,9 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
-from tensorflow.keras.datasets import mnist
 import random
 import pickle
 import sys
+import urllib.request
 
 _ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(_ROOT_DIR) not in sys.path:
@@ -13,8 +13,20 @@ from classe import *
 import os 
 import numpy as np
 
-#load MNIST from server
-(x_train, y_train), (x_test, y_test) = mnist.load_data()
+MNIST_URL = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz"
+MNIST_CACHE = Path.home() / ".keras" / "datasets" / "mnist.npz"
+
+
+def _load_mnist():
+    if not MNIST_CACHE.is_file():
+        MNIST_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(MNIST_URL, MNIST_CACHE)
+    with np.load(MNIST_CACHE, allow_pickle=True) as data:
+        return (data["x_train"], data["y_train"]), (data["x_test"], data["y_test"])
+
+
+# Load MNIST from local ~/.keras cache (downloading mnist.npz if missing)
+(x_train, y_train), (x_test, y_test) = _load_mnist()
 x_train = x_train[0:7000]
 y_train = y_train[0:7000]
 
