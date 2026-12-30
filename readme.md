@@ -79,7 +79,7 @@ print(net.forward(X))
 | **MNIST Digit Recognition (MLP)** | `784 -> 100 (Tanh) -> 10 (Sigmoid)` | [`numberDetection/`](numberDetection/readme.md) |
 | **MNIST Digit Recognition (CNN)** | `3 × (Conv -> BatchNorm -> Pool) -> FC -> Dropout -> FC` | `imageDetection/` |
 | **Vehicle Classification** | 4-block CNN (`64×64` RGB -> airplanes / ships / cars) | [`planeShipCarDetection/`](planeShipCarDetection/readme.md) |
-| **Snake AI** | Evolutionary / supervised MLP with 4-way board symmetry & zone heuristics | [`snake/`](snake/readme.md) |
+| **Snake AI** | Custom heuristic-supervised MLP with backtracking, 4-way symmetry & zone features | [`snake/`](snake/readme.md) |
 | **Web Demo** | Flask server (`python3 web/server.py`, `http://127.0.0.1:5000`) | `web/` |
 
 ---

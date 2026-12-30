@@ -27,11 +27,9 @@ if(args.help):
 allModel = []
 
 for (dirpath, dirnames, filenames) in os.walk("./model"):#getting all of the files in model folder
-    allModel.extend(filenames)
-
-for i in range(len(allModel)):
-    if(allModel[i].split(".")[1] == "pkl"): #keeping only the model files
-        allModel[i] = allModel[i].split("_")[1]
+    for filename in filenames:
+        if filename.endswith(".pkl"):
+            allModel.append(filename.split("_")[1])
 
 with open("./model/trainedData.json","r") as file:
     data : dict= json.load(file)

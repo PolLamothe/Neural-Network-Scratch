@@ -11,13 +11,8 @@ import numpy as np
 
 allModel = []
 for (dirpath, dirnames, filenames) in os.walk("./model"):
-    allModel.extend(filenames)
-
-for model in allModel:
-    if(model.split(".")[1] != "pkl"): #keeping only the model files
-        allModel.remove(model)
-    else:
-        model = model.split("_")[2]
+    allModel.extend(f for f in filenames if f.endswith(".pkl"))
+    break
 
 ui = trainSnakeEvoTools.snakeGame.UI()
 
@@ -41,15 +36,9 @@ def handleModelChoice(name : str):
         global previousData
         global game
         Networkinput = []
-        rotatedGames = trainSnakeEvoTools.trainSnakeEvo.rotateGame(game.snake,game.fruit,game.size)
-        for games in rotatedGames:
-            tempGame = trainSnakeEvoTools.snakeGame.Game(gameSize)
-            tempGame.snake = games[0]
-            tempGame.fruit = games[1]
-            Networkinput.append(trainSnakeEvoTools.trainSnakeEvo.generateInput(tempGame.getGrid(),tempGame.snake))
-        result = network.forward(np.array(Networkinput))
-        averageResult = np.mean([trainSnakeEvoTools.trainSnakeEvo.rotate_agent_result(_result,index) for index,_result in enumerate(result)],axis=0)
-        answerIndex = random.choice(trainSnakeEvoTools.trainSnakeEvo.getAllMaxIndex(trainSnakeEvoTools.trainSnakeEvo.superviseAnswer(game.size,game.snake,averageResult,copy.deepcopy(previousData))))
+        result = network.forward(np.array([trainSnakeEvoTools.trainSnakeEvo.generateInput(game.getGrid(),game.snake)]))[0]
+        supervisedResult = trainSnakeEvoTools.trainSnakeEvo.superviseAnswer(game.size,game.snake,result,previousData)
+        answerIndex = random.choice(trainSnakeEvoTools.trainSnakeEvo.getAllMaxIndex(supervisedResult))
         
         if(answerIndex == 0):
             game.directionY = -1
@@ -63,10 +52,15 @@ def handleModelChoice(name : str):
         elif(answerIndex == 3):
             game.directionX = 1
             game.directionY = 0
-        snakeSave = copy.deepcopy(game.snake)
-        fruitSave = game.fruit.copy()
         game.update()
-        previousData.append({"snake":copy.deepcopy(snakeSave),"index":answerIndex,"fruit" : copy.deepcopy(game.fruit),"forbidden" : None,"original" : True})
+        previousData.append({
+            "snake":copy.deepcopy(game.snake),
+            "index":answerIndex,
+            "fruit" : copy.deepcopy(game.fruit),
+            "forbidden" : None,
+            "original" : True,
+            "result" : copy.deepcopy(supervisedResult)
+        })
         if(game.checkState() == False):
             previousData.pop()
             game.snake = previousData[-1]["snake"]
