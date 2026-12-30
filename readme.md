@@ -86,42 +86,93 @@ print(net.forward(X))
 
 ## Mathematical Formulation
 
-In this engine, the error passed to `backward()` is $e_Y = Y_{\text{target}} - Y_{\text{pred}}$ (gradient ascent direction on $-L$, updating weights with $\theta \leftarrow \theta + \eta \cdot \text{grad}$).
+In this engine, the error passed to `backward()` is:
+
+```math
+e_Y = Y_{\text{target}} - Y_{\text{pred}}
+```
+
+This corresponds to gradient ascent on $-L$, updating each parameter $\theta$ via $\theta \leftarrow \theta + \eta \cdot \Delta\theta$.
 
 ### Fully Connected Layer
 
 ![Fully Connected Layer](./assets/FCL.webp)
 
-* **Forward**:
-  $$Z = X W^\top + b, \qquad Y = f(Z)$$
-* **Backward**:
-  $$\delta = e_Y \odot f'(Z)$$
-  $$\Delta W = \frac{1}{N} \delta^\top X, \qquad \Delta b = \frac{1}{N} \sum_{n=1}^{N} \delta_n, \qquad e_X = \delta W$$
+**Forward**
+
+```math
+Z = X W^\top + b, \qquad Y = f(Z)
+```
+
+**Backward**
+
+```math
+\delta = e_Y \odot f'(Z)
+```
+
+```math
+\Delta W = \frac{1}{N} \delta^\top X, \qquad \Delta b = \frac{1}{N} \sum_{n=1}^{N} \delta_n, \qquad e_X = \delta W
+```
 
 ### 2D Convolutional Layer
 
 ![Convolutional Neural Network](./assets/CNN.jpg)
 
-* **Forward** (2D cross-correlation $\star$ per input channel $j$ and output filter $i$):
-  $$Z_i = b_i + \sum_{j=1}^{C_{\text{in}}} X_j \star K_{i,j}, \qquad Y_i = \operatorname{pad}(f(Z_i))$$
-* **Backward** (with $\delta_i = \operatorname{unpad}(e_{Y,i}) \odot f'(Z_i)$ and full 2D convolution $\ast_{\text{full}}$):
-  $$\Delta K_{i,j} = \frac{1}{N} \sum_{n=1}^{N} X_{n,j} \star \delta_{n,i}, \qquad \Delta b_i = \frac{1}{N} \sum_{n,h,w} \delta_{n,i,h,w}$$
-  $$e_{X,j} = \sum_{i=1}^{C_{\text{out}}} \delta_i \ast_{\text{full}} K_{i,j}$$
+**Forward** (2D cross-correlation $\star$ per input channel $j$ and output filter $i$)
+
+```math
+Z_i = b_i + \sum_{j=1}^{C_{\text{in}}} X_j \star K_{i,j}, \qquad Y_i = \operatorname{pad}(f(Z_i))
+```
+
+**Backward** (with full 2D convolution $\ast_{\text{full}}$)
+
+```math
+\delta_i = \operatorname{unpad}(e_{Y,i}) \odot f'(Z_i)
+```
+
+```math
+\Delta K_{i,j} = \frac{1}{N} \sum_{n=1}^{N} X_{n,j} \star \delta_{n,i}, \qquad \Delta b_i = \frac{1}{N} \sum_{n,h,w} \delta_{n,i,h,w}
+```
+
+```math
+e_{X,j} = \sum_{i=1}^{C_{\text{out}}} \delta_i \ast_{\text{full}} K_{i,j}
+```
 
 ### Batch Normalization
 
 For a batch of $m$ elements per channel ($m = N \cdot H \cdot W$ in 4D, $m = N$ in 2D):
 
-* **Forward** (training):
-  $$\mu = \frac{1}{m}\sum_{i=1}^{m} x_i, \qquad \sigma^2 = \frac{1}{m}\sum_{i=1}^{m}(x_i - \mu)^2, \qquad \hat{x}_i = \frac{x_i - \mu}{\sqrt{\sigma^2 + \epsilon}}, \qquad y_i = \gamma \hat{x}_i + \beta$$
-  Running averages $\mu_{\text{run}}, \sigma^2_{\text{run}}$ are updated by exponential moving average and used after calling `turnOffTraining()`.
-* **Backward**:
-  $$\Delta \gamma = \frac{1}{N}\sum_{i=1}^{m} e_{y,i}\,\hat{x}_i, \qquad \Delta \beta = \frac{1}{N}\sum_{i=1}^{m} e_{y,i}$$
-  $$e_{x,i} = \frac{\gamma}{\sqrt{\sigma^2 + \epsilon}} \left(e_{y,i} - \frac{1}{m}\sum_{j=1}^{m} e_{y,j} - \hat{x}_i \cdot \frac{1}{m}\sum_{j=1}^{m} e_{y,j}\,\hat{x}_j\right)$$
+**Forward (training)**
+
+```math
+\mu = \frac{1}{m}\sum_{i=1}^{m} x_i, \qquad \sigma^2 = \frac{1}{m}\sum_{i=1}^{m}(x_i - \mu)^2
+```
+
+```math
+\hat{x}_i = \frac{x_i - \mu}{\sqrt{\sigma^2 + \epsilon}}, \qquad y_i = \gamma \hat{x}_i + \beta
+```
+
+Running mean and variance are updated by exponential moving average and used at inference after calling `turnOffTraining()`.
+
+**Backward**
+
+```math
+\Delta \gamma = \frac{1}{N}\sum_{i=1}^{m} e_{y,i}\,\hat{x}_i, \qquad \Delta \beta = \frac{1}{N}\sum_{i=1}^{m} e_{y,i}
+```
+
+```math
+e_{x,i} = \frac{\gamma}{\sqrt{\sigma^2 + \epsilon}} \left(e_{y,i} - \frac{1}{m}\sum_{j=1}^{m} e_{y,j} - \hat{x}_i \cdot \frac{1}{m}\sum_{j=1}^{m} e_{y,j}\,\hat{x}_j\right)
+```
 
 ### Inverted Dropout
 
-* **Forward** (training, drop rate $p \in [0, 1)$): $y = x \odot \frac{m}{1 - p}$ where $m_i \sim \operatorname{Bernoulli}(1 - p)$. After `turnOffTraining()`, $y = x$.
+**Forward** (training, drop rate $p \in [0, 1)$)
+
+```math
+y = x \odot \frac{m}{1 - p}, \qquad m_i \sim \operatorname{Bernoulli}(1 - p)
+```
+
+At inference after calling `turnOffTraining()`, $y = x$.
 
 ---
 
