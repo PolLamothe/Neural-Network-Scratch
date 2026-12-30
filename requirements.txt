@@ -1,4 +1,4 @@
-# Core neural network engine (classe.py, snake, tests)
+# Core neural network engine (src/neural_network_scratch, classe.py, snake, tests)
 numpy>=1.26
 scipy>=1.11
 

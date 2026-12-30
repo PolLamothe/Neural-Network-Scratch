@@ -1,3 +1,4 @@
+from functools import lru_cache
 from keras.datasets import mnist
 import random
 import pickle
@@ -41,9 +42,12 @@ def getNetwork() -> CNN:
         FullyConnectedLayer(128,10,Sigmoid,learningRate=LEARNING_RATE,batch_size=BATCH_SIZE),
     ],batch_size=BATCH_SIZE)
 
+@lru_cache(maxsize=1)
 def getTrainedNetwork() -> CNN:
     with open(os.path.dirname(os.path.realpath(__file__))+"/numberDetection.pkl", "rb") as file:
-        return pickle.load(file)
+        network = pickle.load(file)
+        network.turnOffTraining()
+        return network
 
 def getTestData() -> dict[np.array]:
     choice = random.randint(0,len(x_test)-1)

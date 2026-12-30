@@ -1,3 +1,4 @@
+from functools import lru_cache
 from tensorflow.keras.datasets import mnist
 import random
 import pickle
@@ -22,9 +23,12 @@ x_test /= 255
 def getNetwork() -> FNN:
     return FNN([28*28,100,10],neuroneActivation=[Tanh,Sigmoid],learningRate=0.1,batch_size=16)
 
+@lru_cache(maxsize=1)
 def getTrainedNetwork() -> FNN:
     with open(os.path.dirname(os.path.realpath(__file__))+"/numberDetection.pkl", "rb") as file:
-        return pickle.load(file)
+        network = pickle.load(file)
+        network.turnOffTraining()
+        return network
 
 def getTestData() -> dict[np.array]:
     choice = random.randint(0,len(x_test)-1)
