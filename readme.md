@@ -121,13 +121,13 @@ Z = X W^\top + b, \qquad Y = f(Z)
 **Forward** (2D cross-correlation $\star$ per input channel $j$ and output filter $i$)
 
 ```math
-Z_i = b_i + \sum_{j=1}^{C_{\text{in}}} X_j \star K_{i,j}, \qquad Y_i = \operatorname{pad}(f(Z_i))
+Z_i = b_i + \sum_{j=1}^{C_{\text{in}}} X_j \star K_{i,j}, \qquad Y_i = \mathrm{pad}(f(Z_i))
 ```
 
 **Backward** (with full 2D convolution $\ast_{\text{full}}$)
 
 ```math
-\delta_i = \operatorname{unpad}(e_{Y,i}) \odot f'(Z_i)
+\delta_i = \mathrm{unpad}(e_{Y,i}) \odot f'(Z_i)
 ```
 
 ```math
@@ -169,7 +169,7 @@ e_{x,i} = \frac{\gamma}{\sqrt{\sigma^2 + \epsilon}} \left(e_{y,i} - \frac{1}{m}\
 **Forward** (training, drop rate $p \in [0, 1)$)
 
 ```math
-y = x \odot \frac{m}{1 - p}, \qquad m_i \sim \operatorname{Bernoulli}(1 - p)
+y = x \odot \frac{m}{1 - p}, \qquad m_i \sim \mathrm{Bernoulli}(1 - p)
 ```
 
 At inference after calling `turnOffTraining()`, $y = x$.
