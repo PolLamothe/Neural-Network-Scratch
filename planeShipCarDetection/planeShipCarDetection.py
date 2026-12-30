@@ -165,7 +165,7 @@ if(__name__ == "__main__"):#If the script is executed directly
             sys.stdout.flush()
         print("\ntraining over")
 
-        network.training = False
+        network.turnOffTraining()
         
         if(args.save):
             print("saving your model")
