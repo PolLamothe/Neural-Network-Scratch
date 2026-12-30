@@ -12,3 +12,4 @@ examples/*/assets/*
 *trainedData.json*
 settings.json
 examples/*/model/v*
+web/frontend/node_modules/
