@@ -1,4 +1,5 @@
 import copy
+from functools import lru_cache
 import os
 import pickle
 import random
@@ -7,11 +8,15 @@ import numpy as np
 import scipy
 import scipy.ndimage
 import sys
-sys.path.append("../")
-import classe
 import time
 from pathlib import Path
 import argparse
+
+_ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
+import classe
 
 PATH_TO_TEST = "assets/plane-ship-car/test/"
 
@@ -24,9 +29,12 @@ def checkAnswer(right, response):
     if(greater[0] == right):return True
     else:return False
 
+@lru_cache(maxsize=1)
 def getTrainedNetwork() -> classe.CNN:
     with open(os.path.dirname(os.path.realpath(__file__))+"/planeShipCarDetection.pkl", "rb") as file:
-        return pickle.load(file)
+        network = pickle.load(file)
+        network.turnOffTraining()
+        return network
     
 def imageToMatrix(path : str) -> np.ndarray:
     image = Image.open(path).convert("RGB")
@@ -42,15 +50,12 @@ def getRandomImage(pathPrefix : str = "") -> tuple[str]:
 
     object = random.choice(OBJECTS)
 
-    dossier = Path(pathPrefix+PATH_TO_TEST+object)
+    base_dir = Path(pathPrefix) if pathPrefix else Path(__file__).resolve().parent
+    dossier = base_dir / PATH_TO_TEST / object
     return (object,random.choice([f.name for f in dossier.iterdir() if f.is_file()]))
 
-if(__name__ == "planeShipCarDetection.planeShipCarDetection"):#If the script is executed by an import and not directly
-    network = getTrainedNetwork()
-
 def getNetWorkAnswer(path : str)->np.ndarray:
-    global network
-    return network.forward(np.array([imageToMatrix(path)]))[0]
+    return getTrainedNetwork().forward(np.array([imageToMatrix(path)]))[0]
 
 if(__name__ == "__main__"):#If the script is executed directly
     parser = argparse.ArgumentParser()

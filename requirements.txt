@@ -1,4 +1,4 @@
-# Core neural network engine (src/neural_network_scratch, classe.py, snake, tests)
+# Core neural network engine (src/neural_network_scratch, classe.py, examples/snake, tests)
 numpy>=1.26
 scipy>=1.11
 
@@ -6,11 +6,7 @@ scipy>=1.11
 flask>=3.0
 flask-cors>=4.0
 
-# Vision projects & visualization (numberDetection, imageDetection, planeShipCarDetection)
+# Vision examples & visualization (examples/mnist_mlp, examples/mnist_cnn, examples/vehicle_cnn)
 pillow>=10.0
 matplotlib>=3.8
 tensorflow>=2.16
-
-# Optional (untracked experiments: snake/pyTorch, imageDetection/imageCapture.py)
-# torch>=2.2
-# opencv-python>=4.9

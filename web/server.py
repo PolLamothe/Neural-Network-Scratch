@@ -13,7 +13,7 @@ for path in (str(ROOT_DIR), str(SRC_DIR)):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-VEHICLE_DIR = ROOT_DIR / "planeShipCarDetection"
+VEHICLE_DIR = ROOT_DIR / "examples" / "vehicle_cnn"
 VEHICLE_TEST_DIR = VEHICLE_DIR / "assets" / "plane-ship-car" / "test"
 ALLOWED_VEHICLE_CATEGORIES = frozenset({"airplanes", "ships", "cars"})
 
@@ -56,13 +56,13 @@ def serve_number_detection_page(method):
 @app.route("/numberDetection/<method>/getData", methods=["GET"])
 def get_number_detection_data(method):
     if method == "simple":
-        import numberDetection.numberDetectionTools as simple_tools
+        import examples.mnist_mlp.numberDetectionTools as simple_tools
 
         data = simple_tools.getTestData()
         answer = simple_tools.getNetworkAnswer(np.append([], data["data"]))
         return jsonify({"data": data, "agentAnswer": answer.tolist()}), 200
     if method == "convolution":
-        import imageDetection.numberDetectionTools as conv_tools
+        import examples.mnist_cnn.numberDetectionTools as conv_tools
 
         data = conv_tools.getTestData()
         answer = conv_tools.getNetworkAnswer(np.array([data["data"]]))
@@ -81,7 +81,7 @@ def serve_snake_page():
 
 @app.route("/snake/getData", methods=["GET"])
 def get_snake_data():
-    import snake.trainSnakeEvoTools as snake_tools
+    import examples.snake.trainSnakeEvoTools as snake_tools
 
     data = snake_tools.getWholeGameData()
     return jsonify(data), 200
@@ -100,7 +100,7 @@ def get_vehicle_image(object, file):
 
 @app.route("/vehiculeDetection/getRandomImage", methods=["GET"])
 def get_random_vehicle_image():
-    import planeShipCarDetection.planeShipCarDetection as vehicle_mod
+    import examples.vehicle_cnn.planeShipCarDetection as vehicle_mod
 
     category, filename = vehicle_mod.getRandomImage(str(VEHICLE_DIR) + "/")
     return jsonify({"object": category, "file": filename})
@@ -108,7 +108,7 @@ def get_random_vehicle_image():
 
 @app.route("/vehiculeDetection/getNetworkResult/<object>/<file>", methods=["GET"])
 def get_vehicle_network_result(object, file):
-    import planeShipCarDetection.planeShipCarDetection as vehicle_mod
+    import examples.vehicle_cnn.planeShipCarDetection as vehicle_mod
 
     image_path = resolve_vehicle_image(object, file)
     return jsonify(vehicle_mod.getNetWorkAnswer(str(image_path)).tolist())

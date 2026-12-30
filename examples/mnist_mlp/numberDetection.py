@@ -1,7 +1,12 @@
 import argparse
+from pathlib import Path
 import random
 import sys
-sys.path.append("../")
+
+_ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
 from classe import *
 import pickle
 import numberDetectionTools
@@ -77,7 +82,7 @@ if(not useTrainedModel or args.save):
 
     if(args.save):
         print("saving your model")
-        file_name = 'numberDetection.pkl'
+        file_name = Path(__file__).resolve().parent / 'numberDetection.pkl'
         with open(file_name, 'wb') as file:
             pickle.dump(network, file)
 successCout = 0

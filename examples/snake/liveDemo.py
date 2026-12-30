@@ -1,9 +1,14 @@
 import os
+from pathlib import Path
 import trainSnakeEvoTools as trainSnakeEvoTools
 import pickle
 import random
 import sys
-sys.path.append("../")
+
+_ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
 import classe
 import copy
 import json

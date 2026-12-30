@@ -1,14 +1,16 @@
 import json
 import math
 import os
+from pathlib import Path
+import sys
 
 import numpy as np
-if(os.getcwd().split(os.path.sep)[-1] != "snake"):
-    import snake.snakeGame as snakeGame
-else:
-    import snakeGame as snakeGame
-import sys
-sys.path.append("../")
+
+_ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
+import examples.snake.snakeGame as snakeGame
 import classe
 import random
 import copy
@@ -671,8 +673,9 @@ def getFreeCases(snake : list[list[int]],seenCases : list[list[int]],currentCase
     return (result, can_reach_tail)
 
 def getWholeGameData() -> list[dict]:
+    model_dir = Path(__file__).resolve().parent / "model"
     allModel = []
-    for (dirpath, dirnames, filenames) in os.walk("../snake/model"):
+    for (dirpath, dirnames, filenames) in os.walk(model_dir):
         for filename in filenames:
             if filename.endswith(".pkl"):
                 allModel.append(filename)
@@ -681,7 +684,7 @@ def getWholeGameData() -> list[dict]:
     bestModel = None
     bestKey = None
 
-    with open("../snake/model/trainedData.json","r") as file:
+    with open(model_dir / "trainedData.json", "r") as file:
         jsonData = json.loads(file.read())
         for filename in allModel:
             modelId = filename.split("_")[1]
@@ -699,7 +702,7 @@ def getWholeGameData() -> list[dict]:
     
     gameSize = jsonData[bestModel]["gameSize"]
 
-    with open("../snake/model/snake_"+bestModel+"_.pkl", "rb") as file:
+    with open(model_dir / f"snake_{bestModel}_.pkl", "rb") as file:
         network : classe.NN = pickle.load(file)
     
     game = snakeGame.Game(gameSize)

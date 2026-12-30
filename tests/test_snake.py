@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-import snake.snakeGame as snakeGame
-from snake.trainSnakeEvoTools import (
+import examples.snake.snakeGame as snakeGame
+from examples.snake.trainSnakeEvoTools import (
     getAvailableSpaces,
     getFreeCases,
     getSeparatedZones,

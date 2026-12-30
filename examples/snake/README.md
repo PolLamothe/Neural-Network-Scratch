@@ -1,8 +1,8 @@
 # Snake AI — Custom Heuristic-Supervised Approach
 
-![illustration](../web/static/images/snake.png)
+![illustration](../../web/static/images/snake.png)
 
-This folder contains a custom Snake AI built from scratch on top of the repository's neural network engine ([`src/neural_network_scratch`](../src/neural_network_scratch)).
+This folder contains a custom Snake AI built from scratch on top of the repository's neural network engine ([`src/neural_network_scratch`](../../src/neural_network_scratch)).
 
 > [!NOTE]
 > **Status: Archived / Closed** — This sub-project is frozen and will not be developed further.
@@ -192,7 +192,7 @@ This design intentionally reflects a hand-crafted heuristic approach rather than
 | [`testGame.py`](testGame.py) | Play Snake manually in the Tkinter UI |
 | `model/` | Saved `.pkl` models and [`trainedData.json`](model/trainedData.json) metadata |
 
-### Commands (run from `snake/`)
+### Commands (run from `examples/snake/`)
 
 ```bash
 # Train until target average length (e.g. 21) and save model to ./model/

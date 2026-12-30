@@ -5,10 +5,10 @@ __pycache__/
 venv/
 *.DS_Store*
 tf_clean
-*/assets/*
-!*/assets/*.sh
+examples/*/assets/*
+!examples/*/assets/*.sh
 *CIFAR*
 *.pkl
 *trainedData.json*
 settings.json
-*/model/v*
+examples/*/model/v*

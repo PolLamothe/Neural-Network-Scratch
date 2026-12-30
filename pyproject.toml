@@ -6,7 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "neural-network-scratch"
 version = "0.2.0"
 description = "Neural networks (MLP, CNN, BatchNorm, Dropout) built from scratch with NumPy and SciPy"
-readme = "readme.md"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Pol Lamothe" }]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",

@@ -1,9 +1,14 @@
 from functools import lru_cache
-from keras.datasets import mnist
+from pathlib import Path
+from tensorflow.keras.datasets import mnist
 import random
 import pickle
 import sys
-sys.path.append("../")  
+
+_ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
+
 from classe import *
 import os 
 

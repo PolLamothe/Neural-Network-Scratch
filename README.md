@@ -1,5 +1,9 @@
 # Neural-Network-Scratch
 
+[![CI](https://github.com/PolLamothe/Neural-Network-Scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/PolLamothe/Neural-Network-Scratch/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A neural network engine built from scratch in Python with **NumPy** and **SciPy** (`MLP`, `Conv2D`, `Max/Avg Pooling`, `BatchNormalization`, `Dropout`, `SplitLayer`), accompanied by hands-on projects (MNIST, vehicle classification, Snake AI, and a Flask web UI).
 
 ![demo](./assets/demo.png)
@@ -23,15 +27,18 @@ A neural network engine built from scratch in Python with **NumPy** and **SciPy*
 │   ├── activations.py           # Sigmoid, Tanh, Relu, Softmax
 │   ├── layers.py                # FC, Conv2D, Pooling, Flatten, BatchNorm, Dropout, Split
 │   └── network.py               # NN, FNN, CNN, Network
-├── tests/                       # Finite-difference gradient checks & web security tests
-├── classe.py                    # Backwards-compatibility shim for existing scripts & .pkl models
-├── numberDetection/             # MNIST MLP classifier + Tkinter UI
-├── imageDetection/              # MNIST CNN classifier
-├── planeShipCarDetection/       # 3-class CNN (airplanes / ships / cars)
-├── snake/                       # Snake AI agent + Tkinter live demo
+├── examples/
+│   ├── mnist_mlp/               # MNIST digit recognition (MLP + Tkinter UI)
+│   ├── mnist_cnn/               # MNIST digit recognition (CNN)
+│   ├── vehicle_cnn/             # 3-class CNN (airplanes / ships / cars)
+│   └── snake/                   # Snake AI agent (archived) + Tkinter live demo
 ├── web/                         # Flask web app showcasing the demos
+├── tests/                       # Finite-difference gradient checks, Snake & web tests
+├── .github/workflows/ci.yml     # Automated test suite CI
+├── classe.py                    # Backwards-compatibility shim for existing scripts & .pkl models
 ├── pyproject.toml
-└── requirements.txt
+├── requirements.txt
+└── LICENSE
 ```
 
 ---
@@ -74,13 +81,13 @@ print(net.forward(X))
 
 ## Projects & Demos
 
-| Project | Architecture | Directory |
+| Project | Architecture / Description | Directory |
 | :--- | :--- | :--- |
-| **MNIST Digit Recognition (MLP)** | `784 -> 100 (Tanh) -> 10 (Sigmoid)` | [`numberDetection/`](numberDetection/readme.md) |
-| **MNIST Digit Recognition (CNN)** | `3 × (Conv -> BatchNorm -> Pool) -> FC -> Dropout -> FC` | `imageDetection/` |
-| **Vehicle Classification** | 4-block CNN (`64×64` RGB -> airplanes / ships / cars) | [`planeShipCarDetection/`](planeShipCarDetection/readme.md) |
-| **Snake AI** | Custom heuristic-supervised MLP with backtracking, 4-way symmetry & zone features | [`snake/`](snake/readme.md) |
-| **Web Demo** | Flask server (`python3 web/server.py`, `http://127.0.0.1:5000`) | `web/` |
+| **MNIST Digit Recognition (MLP)** | `784 -> 100 (Tanh) -> 10 (Sigmoid)` + Tkinter viewer | [`examples/mnist_mlp/`](examples/mnist_mlp/README.md) |
+| **MNIST Digit Recognition (CNN)** | `3 × (Conv -> BatchNorm -> Pool) -> FC -> Dropout -> FC` | [`examples/mnist_cnn/`](examples/mnist_cnn/README.md) |
+| **Vehicle Classification** | 4-block CNN (`64×64` RGB -> airplanes / ships / cars) | [`examples/vehicle_cnn/`](examples/vehicle_cnn/README.md) |
+| **Snake AI (Archived)** | Custom heuristic-supervised MLP with backtracking, 4-way symmetry & zone features | [`examples/snake/`](examples/snake/README.md) |
+| **Web Demo** | Flask server (`python3 web/server.py`, `http://127.0.0.1:5000`) | [`web/`](web/README.md) |
 
 ---
 
@@ -185,3 +192,9 @@ At inference after calling `turnOffTraining()`, $y = x$.
 * *What is a Convolution (3Blue1Brown)*: https://www.youtube.com/watch?v=KuXjwB4LzSA
 * *CNN Backpropagation*: https://www.youtube.com/watch?v=Lakz2MoHy6o
 * *Batch Normalization Explained Visually*: https://medium.com/towards-data-science/batch-norm-explained-visually-how-it-works-and-why-neural-networks-need-it-b18919692739
+
+---
+
+## License
+
+This project is licensed under the MIT License — see [`LICENSE`](LICENSE) for details.
